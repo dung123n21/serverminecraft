@@ -1,0 +1,38 @@
+name: Python + Playit
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Download Playit agent
+        run: |
+          wget https://github.com/playit-cloud/playit-agent/releases/download/v0.15.26/playit-linux-amd64 -O playit
+          chmod +x playit
+
+      - name: Run Playit + Python together
+        run: |
+          # Chạy playit ở background, in log ra console và file
+          ./playit --secret "$PLAYIT_SECRET" > playit.log 2>&1 &
+          
+          # Xem log playit realtime
+          tail -f playit.log &
+          
+          # Chạy Python script ở foreground
+          python hub_server.py
+        env:
+          PLAYIT_SECRET: ${{ secrets.PLAYIT_SECRET }}
