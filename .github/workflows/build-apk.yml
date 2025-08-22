@@ -26,8 +26,9 @@ jobs:
 
       - name: Run Playit + Python together
         run: |
-          # Chạy playit ở background
-          ./playit-linux-amd64
+          # Chạy playit ở background in toàn bộ log
+          ./playit --secret "$PLAYIT_SECRET" &
+          
           # Chạy Python script ở foreground
           python hub_server.py
         env:
