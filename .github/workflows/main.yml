@@ -14,4 +14,6 @@ jobs:
 
       - name: Run Playit (force print setup link)
         run: |
-          script -q -c "stdbuf -oL -eL ./playit --secret_path ./playit.secret" /dev/stdout
+          echo "🚀 Starting Playit..."
+          rm -f ./playit.secret
+          script -q -c "LOG_LEVEL=debug stdbuf -oL -eL ./playit --secret_path ./playit.secret" /dev/stdout
