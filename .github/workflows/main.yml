@@ -15,20 +15,24 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install dependencies
+        run: |
+          pip install flask requests
+
       - name: Download Playit agent
         run: |
           wget https://github.com/playit-cloud/playit-agent/releases/download/v0.15.26/playit-linux-amd64 -O playit
           chmod +x playit
 
-      - name: Run Playit + Python together
+      - name: Run Playit + Python
         run: |
-          # Chạy playit ở background, in log ra console và file
+          # Terminal 1: chạy Playit, log ra file
           ./playit --secret "$PLAYIT_SECRET" > playit.log 2>&1 &
-          
-          # Xem log playit realtime
+
+          # In log Playit realtime (giống terminal riêng)
           tail -f playit.log &
           
-          # Chạy Python script ở foreground
+          # Terminal 2: chạy Python script
           python hub_server.py
         env:
           PLAYIT_SECRET: ${{ secrets.PLAYIT_SECRET }}
