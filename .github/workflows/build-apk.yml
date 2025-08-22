@@ -1,46 +1,34 @@
-name: Build React Native APK
+name: Python + Playit
 
 on:
-  workflow_dispatch: # chạy thủ công từ GitHub Actions tab
+  workflow_dispatch:
 
 jobs:
-  build:
+  run-bot:
     runs-on: ubuntu-latest
-
     steps:
-      # 1. Lấy code từ repo
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Checkout repo
+        uses: actions/checkout@v3
 
-      # 2. Cài đặt JDK cho Android
-      - name: Set up JDK
-        uses: actions/setup-java@v4
+      - name: Setup Python
+        uses: actions/setup-python@v4
         with:
-          distribution: temurin
-          java-version: 17
+          python-version: "3.11"
 
-      # 3. Cài Node.js & npm (phiên bản phù hợp React Native)
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 18
-
-      # 4. Cài dependencies
       - name: Install dependencies
         run: |
-          cd golikeApp   # Nếu project ở gốc repo thì xoá dòng này
-          npm install
+          pip install -r requirements.txt
 
-      # 5. Build APK
-      - name: Build APK
+      - name: Download Playit agent
         run: |
-          cd golikeApp/android   # Nếu project ở gốc repo thì cd android
-          chmod +x gradlew
-          ./gradlew assembleRelease
+          wget https://github.com/playit-cloud/playit-agent/releases/download/v0.15.26/playit-linux-amd64 -O playit
+          chmod +x playit-linux-amd64
 
-      # 6. Upload APK thành artifact để tải về
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-release
-          path: golikeApp/android/app/build/outputs/apk/release/app-release.apk
+      - name: Run Playit + Python together
+        run: |
+          # Chạy playit ở background
+          ./playit-linux-amd64
+          # Chạy Python script ở foreground
+          python hub_server.py
+        env:
+          PLAYIT_SECRET: ${{ secrets.PLAYIT_SECRET }}
