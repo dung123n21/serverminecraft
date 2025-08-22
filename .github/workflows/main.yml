@@ -12,5 +12,6 @@ jobs:
           wget https://github.com/playit-cloud/playit-agent/releases/latest/download/playit-linux-amd64 -O playit
           chmod +x playit
 
-      - name: Run Playit (show setup link)
-        run: ./playit
+      - name: Run Playit (force print setup link)
+        run: |
+          CI=0 ./playit -v
