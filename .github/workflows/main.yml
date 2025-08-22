@@ -1,38 +1,16 @@
-name: Python + Playit
+name: Playit Setup Tunnel
 
 on:
   workflow_dispatch:
 
 jobs:
-  run-bot:
+  playit:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v3
-
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: "3.12"
-
-      - name: Install dependencies
-        run: |
-          pip install flask requests
-
       - name: Download Playit agent
         run: |
-          wget https://github.com/playit-cloud/playit-agent/releases/download/v0.15.26/playit-linux-amd64 -O playit
+          wget https://github.com/playit-cloud/playit-agent/releases/latest/download/playit-linux-amd64 -O playit
           chmod +x playit
 
-      - name: Run Playit + Python
-        run: |
-          # Terminal 1: chạy Playit, log ra file
-          ./playit --secret "$PLAYIT_SECRET" > playit.log 2>&1 &
-
-          # In log Playit realtime (giống terminal riêng)
-          tail -f playit.log &
-          
-          # Terminal 2: chạy Python script
-          python hub_server.py
-        env:
-          PLAYIT_SECRET: ${{ secrets.PLAYIT_SECRET }}
+      - name: Run Playit (show setup link)
+        run: ./playit
