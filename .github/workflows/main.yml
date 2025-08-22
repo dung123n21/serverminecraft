@@ -14,4 +14,4 @@ jobs:
 
       - name: Run Playit (force print setup link)
         run: |
-          LOG_LEVEL=debug CI=0 stdbuf -oL -eL ./playit
+          FORCE_TTY=1 LOG_LEVEL=debug CI=0 stdbuf -oL -eL ./playit
