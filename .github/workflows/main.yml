@@ -14,4 +14,4 @@ jobs:
 
       - name: Run Playit (force print setup link)
         run: |
-          stdbuf -oL -eL ./playit
+          CI=0 script -q -c "./playit" /dev/null
