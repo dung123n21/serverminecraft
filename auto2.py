@@ -8,8 +8,8 @@ import socks  # pip install PySocks
 # Nhập file proxy hoặc URL raw
 INPUT_SOURCE = input("Nhập file proxy hoặc URL raw: ").strip()
 OUTPUT_FILE = "proxyvn.txt"
-MIN_MS = 50
-MAX_MS = 60
+MIN_MS = 100
+MAX_MS = 200
 NUM_THREADS = 20
 TARGET_COUNT = int(input("Nhập số proxy VN muốn lấy: "))
 
