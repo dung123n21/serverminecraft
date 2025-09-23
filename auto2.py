@@ -10,7 +10,7 @@ INPUT_SOURCE = input("Nhập file proxy hoặc URL raw: ").strip()
 OUTPUT_FILE = "proxyvn.txt"
 MIN_MS = 50
 MAX_MS = 60
-NUM_THREADS = 4
+NUM_THREADS = 20
 TARGET_COUNT = int(input("Nhập số proxy VN muốn lấy: "))
 
 # Server VN để test proxy
